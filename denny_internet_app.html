@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426">
+<title>Denny Internet — Painel</title>
+<style>
+:root{--bg:#07111f;--panel:#101e30;--panel2:#14263b;--line:#263a52;--text:#f4f7fb;--muted:#9aabc0;--blue:#2d65a5;--blue2:#183e6b;--green:#40c795;--orange:#f0b45b;--red:#ee7777}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#081525,#0b1727 55%,#07111f);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{position:sticky;top:0;z-index:5;background:#081525ed;border-bottom:1px solid var(--line);padding:15px 16px;display:flex;align-items:center;justify-content:space-between;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(145deg,#fff,#9fbde0);color:#071426;display:grid;place-items:center;font-weight:900;font-size:14px}.brand strong{display:block;font-size:16px;letter-spacing:.3px}.brand small{color:var(--muted);font-size:11px}.status{font-size:11px;color:var(--green);border:1px solid #28634f;padding:6px 9px;border-radius:20px}
+main{max-width:1000px;margin:auto;padding:18px 15px 95px}.welcome{display:flex;justify-content:space-between;align-items:end;margin:8px 0 18px}.welcome h1{font-size:23px;margin:0 0 4px}.welcome p{margin:0;color:var(--muted);font-size:13px}
+.demo{background:#302617;border:1px solid #72562c;color:#f6d9a5;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.45;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.metric,.panel{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:15px;min-width:0}.metric .top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.metric .value{font-size:23px;font-weight:750;margin:9px 0 3px}.metric small{color:var(--muted);font-size:11px}.metric .symbol{width:30px;height:30px;border-radius:9px;background:#203b5a;display:grid;place-items:center;color:#dcecff}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:23px 0 11px}.sectionhead h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}
+.panel{margin-bottom:12px}.rowline{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.rowline:last-child{border:0}.rowline strong{font-size:13px}.rowline small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.pill{font-size:10px;border-radius:20px;padding:5px 8px;background:#203c59;color:#cfe4ff;white-space:nowrap}.pill.green{background:#163e35;color:#8ce5c3}.pill.orange{background:#49361c;color:#f6d39a}
+.progress{height:7px;background:#26394f;border-radius:10px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:#4e91d4;border-radius:10px}
+button{border:0;border-radius:11px;background:#2d65a5;color:white;padding:11px 13px;font-weight:650;font-size:12px;cursor:pointer}button.secondary{background:#1b3048;border:1px solid var(--line);color:#e8f1fb}button:active{transform:scale(.98)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#081525f5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
+nav button{background:transparent;color:var(--muted);padding:7px 5px;min-width:0;flex:1;font-size:10px;font-weight:500}nav button.active{color:#fff;background:#173353}nav .ico{display:block;font-size:18px;margin-bottom:3px}
+.page{display:none}.page.active{display:block}
+input,select{width:100%;background:#091727;color:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;margin:5px 0 12px}
+label{display:block;color:var(--muted);font-size:12px;margin-top:8px}
+.actionrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:11px 7px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:500}
+.notice{padding:12px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;line-height:1.5}
+footer{text-align:center;color:#71849b;font-size:10px;padding:20px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding-top:25px}.metric .value{font-size:26px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">DI</div><div><strong>Denny Internet</strong><small>Painel de gestão</small></div></div><span class="status">● DEMONSTRAÇÃO</span></header>
+<main>
+<section id="dashboard" class="page active">
+<div class="welcome"><div><h1>Visão geral</h1><p>Resumo da actividade da tua loja.</p></div><span class="muted" id="today"></span></div>
+<div class="demo"><b>Versão inicial de demonstração.</b> Os números apresentados são fictícios. Este painel ainda não está ligado ao WhatsApp, M-Pesa, e-Mola nem aos cartões Vodacom. Não introduzas PINs, códigos OTP ou dados bancários aqui.</div>
+<div class="grid">
+<div class="metric"><div class="top">Vendas hoje <span class="symbol">↗</span></div><div class="value" id="sales">2.450 MT</div><small>Valor de exemplo</small></div>
+<div class="metric"><div class="top">Encomendas <span class="symbol">▤</span></div><div class="value" id="orders">18</div><small>Pedidos de exemplo</small></div>
+<div class="metric"><div class="top">Lucro estimado <span class="symbol">◇</span></div><div class="value">680 MT</div><small>Simulação</small></div>
+<div class="metric"><div class="top">Pendentes <span class="symbol">◷</span></div><div class="value" id="pending">2</div><small>Aguardam confirmação</small></div>
+</div>
+<div class="sectionhead"><h2>Estado do stock</h2><span class="muted">Exemplo</span></div>
+<div class="panel">
+<div class="rowline"><div><strong>Cartão Vodacom 1</strong><small>Saldo de dados simulado</small></div><b>18 GB</b></div><div class="progress"><span style="width:72%"></span></div>
+<div class="rowline"><div><strong>Cartão Vodacom 2</strong><small>Saldo de dados simulado</small></div><b>7 GB</b></div><div class="progress"><span style="width:28%"></span></div>
+<div class="rowline"><div><strong>Transferências hoje</strong><small>Limite de exemplo: 10 por cartão</small></div><span class="pill green">6 / 20</span></div>
+</div>
+<div class="sectionhead"><h2>Actividade recente</h2><span class="muted">Últimos pedidos</span></div>
+<div class="panel" id="recent">
+<div class="rowline"><div><strong>Pedido #DI-0018</strong><small>10 GB · 230 MT · há 4 min</small></div><span class="pill green">Concluído</span></div>
+<div class="rowline"><div><strong>Pedido #DI-0017</strong><small>2 GB · 46 MT · há 12 min</small></div><span class="pill orange">Pendente</span></div>
+<div class="rowline"><div><strong>Pedido #DI-0016</strong><small>1 GB · 23 MT · há 20 min</small></div><span class="pill green">Concluído</span></div>
+</div>
+</section>
+<section id="vendas" class="page">
+<div class="welcome"><div><h1>Vendas</h1><p>Registo demonstrativo de encomendas.</p></div></div>
+<div class="panel"><div class="sectionhead" style="margin-top:0"><h2>Registar venda de teste</h2></div>
+<label>Contacto do cliente</label><input id="customer" placeholder="Ex.: 25884XXXXXXX">
+<label>Pacote</label><select id="package"><option value="15">600 MB — 15 MT</option><option value="20">800 MB — 20 MT</option><option value="23">1 GB — 23 MT</option><option value="46">2 GB — 46 MT</option><option value="69">3 GB — 69 MT</option><option value="115">5 GB — 115 MT</option><option value="230">10 GB — 230 MT</option></select>
+<label>Estado do pagamento</label><select id="pay"><option>Pendente</option><option>Confirmado manualmente (teste)</option></select>
+<button onclick="addSale()">Adicionar registo de teste</button>
+</div><div class="panel"><h2 style="font-size:15px">Registos desta sessão</h2><div id="saleslist" class="muted">Ainda não existem registos.</div></div>
+</section>
+<section id="stock" class="page">
+<div class="welcome"><div><h1>Stock e cartões</h1><p>Controlo de exemplo dos cartões associados.</p></div></div>
+<div class="panel"><div class="rowline"><div><strong>Cartão 1</strong><small>Dispositivo Android associado (simulação)</small></div><span class="pill green">Disponível</span></div><div class="rowline"><div><strong>Saldo disponível</strong><small>Não consultado na operadora</small></div><b>18 GB</b></div><div class="rowline"><div><strong>Transferências do dia</strong><small>Limite configurado para demonstração</small></div><b>6 / 10</b></div></div>
+<div class="panel"><div class="rowline"><div><strong>Cartão 2</strong><small>Dispositivo Android associado (simulação)</small></div><span class="pill green">Disponível</span></div><div class="rowline"><div><strong>Saldo disponível</strong><small>Não consultado na operadora</small></div><b>7 GB</b></div><div class="rowline"><div><strong>Transferências do dia</strong><small>Limite configurado para demonstração</small></div><b>0 / 10</b></div></div>
+<div class="notice">A aplicação real só deverá iniciar uma transferência depois de confirmar o saldo por um método autorizado. Resultados USSD ambíguos devem ficar pendentes de verificação, sem repetir automaticamente a operação.</div>
+</section>
+<section id="clientes" class="page">
+<div class="welcome"><div><h1>Clientes</h1><p>Resumo demonstrativo.</p></div></div>
+<div class="grid"><div class="metric"><div class="top">Clientes registados</div><div class="value">126</div><small>Valor fictício</small></div><div class="metric"><div class="top">Clientes frequentes</div><div class="value">14</div><small>Valor fictício</small></div></div>
+<div class="panel" style="margin-top:13px"><h2 style="font-size:15px">Mais activos (exemplo)</h2><div class="rowline"><strong>Cliente ••• 483</strong><b>1.250 MT</b></div><div class="rowline"><strong>Cliente ••• 921</strong><b>980 MT</b></div><div class="rowline"><strong>Cliente ••• 116</strong><b>760 MT</b></div></div>
+</section>
+<section id="financeiro" class="page">
+<div class="welcome"><div><h1>Financeiro</h1><p>Indicadores ilustrativos em meticais.</p></div></div>
+<div class="grid"><div class="metric"><div class="top">Receita do mês</div><div class="value">42.800</div><small>MT · simulação</small></div><div class="metric"><div class="top">Custo de stock</div><div class="value">31.200</div><small>MT · simulação</small></div><div class="metric"><div class="top">Despesas</div><div class="value">1.900</div><small>MT · simulação</small></div><div class="metric"><div class="top">Lucro líquido</div><div class="value">9.700</div><small>MT · simulação</small></div></div>
+<div class="notice" style="margin-top:13px">Os valores reais serão calculados a partir das vendas, custos de aquisição dos megas e despesas registadas.</div>
+</section>
+<section id="dispositivos" class="page">
+<div class="welcome"><div><h1>Dispositivos</h1><p>Gestão preparada para associar e substituir telemóveis.</p></div></div>
+<div class="panel"><div class="rowline"><div><strong>Android de pagamentos</strong><small>Ligação não configurada</small></div><span class="pill orange">Por associar</span></div><div class="rowline"><div><strong>Android de transferências</strong><small>Ligação não configurada</small></div><span class="pill orange">Por associar</span></div><div class="actionrow"><button class="secondary" onclick="alert('Na versão ligada, a associação será feita por código seguro no próprio dispositivo.')">Como associar</button></div></div>
+<div class="notice">A associação real exige uma aplicação auxiliar segura e autorização no próprio telemóvel. Este protótipo não controla os teus dispositivos.</div>
+</section>
+<section id="definicoes" class="page">
+<div class="welcome"><div><h1>Definições</h1><p>Preferências do sistema.</p></div></div>
+<div class="panel"><div class="rowline"><div><strong>Atendimento privado</strong><small>Disponível como opção futura</small></div><span class="pill orange">Desactivado</span></div><div class="rowline"><div><strong>WhatsApp / grupo</strong><small>Integração ainda não configurada</small></div><span class="pill orange">Desligado</span></div><div class="rowline"><div><strong>M-Pesa e e-Mola</strong><small>Validação oficial necessária</small></div><span class="pill orange">Desligado</span></div></div>
+<div class="notice">Por segurança, não guardes PINs, palavras-passe ou códigos OTP neste protótipo. A versão de produção precisará de servidor, base de dados, autenticação de administrador e integrações autorizadas.</div>
+</section>
+<footer>Denny Internet · Protótipo de interface · v0.1</footer>
+</main>
+<nav>
+<button class="active" data-page="dashboard" onclick="go('dashboard',this)"><span class="ico">⌂</span>Início</button>
+<button data-page="vendas" onclick="go('vendas',this)"><span class="ico">＋</span>Vendas</button>
+<button data-page="stock" onclick="go('stock',this)"><span class="ico">▣</span>Stock</button>
+<button data-page="clientes" onclick="go('clientes',this)"><span class="ico">♙</span>Clientes</button>
+<button data-page="financeiro" onclick="go('financeiro',this)"><span class="ico">Ｍ</span>Finanças</button>
+<button data-page="definicoes" onclick="go('definicoes',this)"><span class="ico">⚙</span>Mais</button>
+</nav>
+<script>
+function go(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+document.getElementById('today').textContent=new Intl.DateTimeFormat('pt-PT',{day:'2-digit',month:'short'}).format(new Date());
+let count=18;
+function addSale(){let c=document.getElementById('customer').value.trim();let p=document.getElementById('package');let amount=p.value;let status=document.getElementById('pay').value;if(!c){alert('Introduz o contacto do cliente para este registo de teste.');return;}count++;document.getElementById('orders').textContent=count;let div=document.createElement('div');div.className='rowline';let left=document.createElement('div');let strong=document.createElement('strong');strong.textContent='Pedido de teste #'+count;let small=document.createElement('small');small.textContent=c+' · '+p.options[p.selectedIndex].text;left.append(strong,small);let pill=document.createElement('span');pill.className='pill '+(status.startsWith('Confirmado')?'green':'orange');pill.textContent=status.startsWith('Confirmado')?'Teste confirmado':'Pendente';div.append(left,pill);document.getElementById('saleslist').prepend(div);document.getElementById('customer').value='';alert('Registo de demonstração adicionado. Não foi cobrado nem transferido nenhum pacote.');}
+</script>
+</body>
+</html>
